@@ -14,6 +14,19 @@ shell_env() {
 
 login_shell() { dscl . -read "/Users/$USER" UserShell | awk '{print $2}'; }
 
+# The real Codex binary, never the devbox launcher: the Homebrew cask, else a
+# standalone install.
+real_codex() {
+  local bin
+  for bin in "$HOMEBREW_PREFIX/bin/codex" "$HOME/.local/bin/codex"; do
+    [ -x "$bin" ] && {
+      printf '%s' "$bin"
+      return 0
+    }
+  done
+  return 1
+}
+
 real_omp() {
   local bin
   for bin in "$HOME/.bun/bin/omp" "$HOME/.local/bin/omp"; do

@@ -107,7 +107,7 @@ dot_setup_usage() {
 dot_agent_usage() {
   if [[ -n $long_usage ]]; then
     printf "dot agent\n\n"
-    printf "  Continue the guided setup in an agent harness.\n  Starts the real harness binary in this repo with setup/PROMPT.md as the first\n  message; the workstation-setup skill and \`dot doctor\` drive the session.\n  Sign the harness in first, in this terminal: \`omp login anthropic\` (Claude\n  Pro/Max), or \`claude\`, then \`/login\` and \`/exit\`.\n\n"
+    printf "  Continue the guided setup in an agent harness.\n  Starts the real harness binary in this repo with setup/PROMPT.md as the first\n  message; the workstation-setup skill and \`dot doctor\` drive the session.\n  Sign the harness in first, in this terminal: \`claude\`, then \`/login\` and\n  \`/exit\`; or \`omp login anthropic\` (Claude Pro/Max); or \`codex login\`\n  (ChatGPT).\n\n"
   else
     printf "dot agent - Continue the guided setup in an agent harness.\n\n"
   fi
@@ -129,13 +129,14 @@ dot_agent_usage() {
 
     printf "  %s\n" "HARNESS"
     printf "    Harness to start\n"
-    printf "    %s\n" "Allowed: omp, claude"
-    printf "    %s\n" "Default: omp"
+    printf "    %s\n" "Allowed: claude, omp, codex"
+    printf "    %s\n" "Default: claude"
     echo
 
     printf "%s\n" "Examples:"
-    printf "  omp login anthropic && dot agent\n"
-    printf "  dot agent claude\n"
+    printf "  dot agent\n"
+    printf "  omp login anthropic && dot agent omp\n"
+    printf "  codex login && dot agent codex\n"
     echo
 
   fi
@@ -1598,6 +1599,19 @@ shell_env() {
 
 login_shell() { dscl . -read "/Users/$USER" UserShell | awk '{print $2}'; }
 
+# The real Codex binary, never the devbox launcher: the Homebrew cask, else a
+# standalone install.
+real_codex() {
+  local bin
+  for bin in "$HOMEBREW_PREFIX/bin/codex" "$HOME/.local/bin/codex"; do
+    [ -x "$bin" ] && {
+      printf '%s' "$bin"
+      return 0
+    }
+  done
+  return 1
+}
+
 real_omp() {
   local bin
   for bin in "$HOME/.bun/bin/omp" "$HOME/.local/bin/omp"; do
@@ -1729,8 +1743,9 @@ dot_agent_command() {
 
   local harness="${args[harness]}" bin=''
   case "$harness" in
-  omp) bin="$(real_omp)" || true ;;
   claude) bin="$HOME/.local/bin/claude" ;;
+  omp) bin="$(real_omp)" || true ;;
+  codex) bin="$(real_codex)" || true ;;
   esac
   [ -n "$bin" ] && [ -x "$bin" ] || die "$harness is not installed: dot setup"
   cd "$DOTFILES"
@@ -2233,10 +2248,10 @@ dot_agent_parse_requirements() {
     esac
   done
 
-  [[ -n ${args['harness']:-} ]] || args['harness']="omp"
+  [[ -n ${args['harness']:-} ]] || args['harness']="claude"
 
-  if [[ -n ${args['harness']:-} ]] && [[ ! ${args['harness']:-} =~ ^(omp|claude)$ ]]; then
-    printf "%s\n" "harness must be one of: omp, claude" >&2
+  if [[ -n ${args['harness']:-} ]] && [[ ! ${args['harness']:-} =~ ^(claude|omp|codex)$ ]]; then
+    printf "%s\n" "harness must be one of: claude, omp, codex" >&2
     exit 1
   fi
 
@@ -3486,8 +3501,9 @@ dot_agent_completion() {
     case "$completion_arg_index" in
     0)
       local -a completion_values=(
-        "omp"
         "claude"
+        "omp"
+        "codex"
       )
       completion_candidates "$completion_current" "${completion_values[@]}"
       ;;
