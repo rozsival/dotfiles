@@ -64,6 +64,7 @@ brew "herdr" # in homebrew-core; replaces the standalone binary in ~/.local/bin
 brew "llmfit" # homebrew-core now ships it, so the alexsjones tap is no longer needed
 brew "superhq-ai/tap/shuru", trusted: true
 brew "rjyo/moshi/moshi-hook", trusted: true
+brew "docker/tap/sbx", trusted: true
 
 # Languages & runtimes
 brew "rustup" # keg-only: run `rustup default stable` once to get cargo/rustc shims
