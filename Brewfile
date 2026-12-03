@@ -7,6 +7,7 @@
 # not the whole tap, and `brew bundle cleanup --force` resets Homebrew's trust
 # store to exactly what this file declares.
 tap "azure/kubelogin"
+tap "docker/tap"
 tap "mongodb/brew"
 tap "rjyo/moshi"
 tap "superhq-ai/tap"
@@ -64,7 +65,7 @@ brew "herdr" # in homebrew-core; replaces the standalone binary in ~/.local/bin
 brew "llmfit" # homebrew-core now ships it, so the alexsjones tap is no longer needed
 brew "superhq-ai/tap/shuru", trusted: true
 brew "rjyo/moshi/moshi-hook", trusted: true
-brew "docker/tap/sbx", trusted: true
+cask "docker/tap/sbx", trusted: true # Docker Sandboxes CLI; a cask, not a formula
 
 # Languages & runtimes
 brew "rustup" # keg-only: run `rustup default stable` once to get cargo/rustc shims
