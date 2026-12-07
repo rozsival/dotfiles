@@ -5,7 +5,6 @@ attempt brew update
 attempt brew upgrade --formula
 attempt brew upgrade --cask
 attempt brew bundle --file "$DOTFILES/Brewfile"
-chatgpt_unquarantine
 step mise
 # --global: from inside a project its pins shadow the global ones (this repo's
 # node = "26" hides the global 24), so a plain upgrade would skip them.

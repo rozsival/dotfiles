@@ -8,11 +8,10 @@ Dotfiles is the macOS setup of an AI-first workstation (Apple Silicon, macOS 27+
 automates everything a script can; `bin/dot agent` starts a harness with `setup/PROMPT.md` and the
 `workstation-setup` skill for the human-in-the-loop rest; `bin/dot doctor` is the acceptance test for
 both. The laptop drives [Devbox](https://github.com/rozsival/devbox) (remote agent container) and runs
-Claude Code, OMP and Codex locally through Devbox's launchers.
+Claude Code and OMP locally through Devbox's launchers.
 
-Agent roles: **Claude Code is the primary agent**, OMP the secondary one, and Codex the third supported harness (a
-Homebrew cask; `dot doctor` checks its launcher and sign-in). `dot agent` starts Claude Code unless told otherwise. List them in that order in
-docs.
+Agent roles: **Claude Code is the primary agent**, OMP the secondary one. `dot agent` starts Claude Code unless told
+otherwise. List them in that order in docs.
 
 ## Layout
 
@@ -87,7 +86,7 @@ mise.toml, .editorconfig  prettier pin (via `mise exec`); repo style for prettie
 ## Working in an agent session
 
 Sessions started through the Devbox launchers export `GIT_CONFIG_GLOBAL` (the agent gitconfig) and a `gh`
-shim, and every agent's guardrail (Claude Code's `permissions.deny`, OMP's `bash.patterns`, Codex's rules) denies
+shim, and every agent's guardrail (Claude Code's `permissions.deny`, OMP's `bash.patterns`) denies
 unsetting them. To inspect the human config use
 `git config --file ~/.gitconfig …` or `git config --file ~/.gitconfig --includes …` from inside a repo,
 not `git config --global`.

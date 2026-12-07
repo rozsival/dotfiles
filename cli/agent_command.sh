@@ -2,7 +2,6 @@ local harness="${args[harness]}" bin=''
 case "$harness" in
 claude) bin="$HOME/.local/bin/claude" ;;
 omp) bin="$(real_omp)" || true ;;
-codex) bin="$(real_codex)" || true ;;
 esac
 [ -n "$bin" ] && [ -x "$bin" ] || die "$harness is not installed: dot setup"
 cd "$DOTFILES"

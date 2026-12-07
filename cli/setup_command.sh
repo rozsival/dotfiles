@@ -5,7 +5,6 @@ sudo -v
 xcode_license_accept
 step 'Packages (Brewfile)'
 brew bundle --file "$DOTFILES/Brewfile" || warn 'some Brewfile entries failed; fix them and re-run `dot brew`'
-chatgpt_unquarantine
 step 'Login shell'
 setup_shell
 step Dotfiles
