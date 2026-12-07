@@ -107,7 +107,7 @@ dot_setup_usage() {
 dot_agent_usage() {
   if [[ -n $long_usage ]]; then
     printf "dot agent\n\n"
-    printf "  Continue the guided setup in an agent harness.\n  Starts the real harness binary in this repo with setup/PROMPT.md as the first\n  message; the workstation-setup skill and \`dot doctor\` drive the session.\n  Sign the harness in first, in this terminal: \`claude\`, then \`/login\` and\n  \`/exit\`; or \`omp login anthropic\` (Claude Pro/Max); or \`codex login\`\n  (ChatGPT).\n\n"
+    printf "  Continue the guided setup in an agent harness.\n  Starts the real harness binary in this repo with setup/PROMPT.md as the first\n  message; the workstation-setup skill and \`dot doctor\` drive the session.\n  Sign the harness in first, in this terminal: \`claude\`, then \`/login\` and\n  \`/exit\`; or \`omp login anthropic\` (Claude Pro/Max).\n\n"
   else
     printf "dot agent - Continue the guided setup in an agent harness.\n\n"
   fi
@@ -129,14 +129,13 @@ dot_agent_usage() {
 
     printf "  %s\n" "HARNESS"
     printf "    Harness to start\n"
-    printf "    %s\n" "Allowed: claude, omp, codex"
+    printf "    %s\n" "Allowed: claude, omp"
     printf "    %s\n" "Default: claude"
     echo
 
     printf "%s\n" "Examples:"
     printf "  dot agent\n"
     printf "  omp login anthropic && dot agent omp\n"
-    printf "  codex login && dot agent codex\n"
     echo
 
   fi
@@ -202,7 +201,7 @@ dot_sync_usage() {
 dot_update_usage() {
   if [[ -n $long_usage ]]; then
     printf "dot update\n\n"
-    printf "  Upgrade everything installed.\n  Homebrew packages, mise tools, Terraform and OpenTofu (tenv's default moves to\n  the latest stable), bun and OMP, Claude Code, agent skills and moshi-hook;\n  clears the shell's completion caches and Homebrew's quarantine on ChatGPT's\n  Computer Use helper.\n  A failing step does not stop the rest: each failure is reported and the\n  command exits 1 at the end.\n  Last, when Homebrew upgraded herdr under a running server, asks before \`herdr\n  server stop\` (every pane process ends; OMP and Claude sessions resume on the\n  next \`herdr\`); without a terminal it only names the command.\n\n"
+    printf "  Upgrade everything installed.\n  Homebrew packages, mise tools, Terraform and OpenTofu (tenv's default moves to\n  the latest stable), bun and OMP, Claude Code, agent skills and moshi-hook;\n  clears the shell's completion caches.\n  A failing step does not stop the rest: each failure is reported and the\n  command exits 1 at the end.\n  Last, when Homebrew upgraded herdr under a running server, asks before \`herdr\n  server stop\` (every pane process ends; OMP and Claude sessions resume on the\n  next \`herdr\`); without a terminal it only names the command.\n\n"
   else
     printf "dot update - Upgrade everything installed.\n\n"
   fi
@@ -254,7 +253,7 @@ dot_link_usage() {
 dot_brew_usage() {
   if [[ -n $long_usage ]]; then
     printf "dot brew\n\n"
-    printf "  Install what the Brewfile declares.\n  Then clears Homebrew's quarantine on ChatGPT's Computer Use helper, which\n  ChatGPT copies out on every launch (needs App Management for the terminal),\n  and offers to restart a herdr server left on an older binary.\n\n"
+    printf "  Install what the Brewfile declares.\n  Then offers to restart a herdr server left on an older binary.\n\n"
   else
     printf "dot brew - Install what the Brewfile declares.\n\n"
   fi
@@ -594,7 +593,6 @@ brew_bundle() {
   case "${1:-}" in
   '')
     brew bundle --file "$DOTFILES/Brewfile"
-    chatgpt_unquarantine
     ;;
   --mas)
     # Installing Xcode is what leaves its license pending: accept it before
@@ -623,26 +621,6 @@ xcode_license_accept() {
   xcode_license_pending || return 0
   sudo "$XCODE_DEVELOPER/usr/bin/xcodebuild" -license accept
   ok 'Xcode license accepted'
-}
-
-# ChatGPT copies this helper to ~/.codex/computer-use on every launch, and the
-# copy inherits the quarantine Homebrew put on the bundle: Gatekeeper asks again
-# each time, since approving marks only the copy the next launch replaces.
-# Homebrew 5+ has no --no-quarantine, so each cask upgrade brings it back.
-CHATGPT_CUA_HELPER='/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules/@oai/sky/Codex Computer Use.app'
-chatgpt_quarantined() { xattr -p com.apple.quarantine "$CHATGPT_CUA_HELPER" >/dev/null 2>&1; }
-
-# Only that notarized helper, never the whole app; a no-op when it is absent or
-# clean. macOS denies the write without App Management (an agent's shell, a
-# terminal not granted it): warn, never fail the caller.
-chatgpt_unquarantine() {
-  chatgpt_quarantined || return 0
-  if xattr -dr com.apple.quarantine "$CHATGPT_CUA_HELPER" 2>/dev/null; then
-    ok 'ChatGPT Computer Use helper: quarantine cleared'
-  else
-    warn 'ChatGPT Computer Use helper still quarantined: Gatekeeper asks on every ChatGPT launch'
-    hint 'grant your terminal App Management (Privacy & Security), then run dot brew in it'
-  fi
 }
 
 # How a fresh login shell resolves a command (what panes and agents will get),
@@ -792,12 +770,6 @@ doctor_system() {
     else
       bad 'App Store apps missing'
       hint 'App Store app -> Store -> Sign In, then in your own terminal: dot brew --mas'
-    fi
-    if chatgpt_quarantined; then
-      warn 'ChatGPT Computer Use helper quarantined: Gatekeeper asks on every ChatGPT launch'
-      hint 'dot brew in a terminal granted App Management (Privacy & Security)'
-    elif [ -d "$CHATGPT_CUA_HELPER" ]; then
-      ok 'ChatGPT Computer Use helper not quarantined'
     fi
   else
     bad 'Homebrew missing'
@@ -1013,7 +985,7 @@ doctor_devbox() {
     hint "echo 'DEVBOX_HOST=pantheon' >$(tilde "$DEVBOX_DIR")/.push.env"
   }
   local cmd want got
-  for cmd in omp claude codex; do
+  for cmd in omp claude; do
     want="$HOME/.local/libexec/devbox-agent/launchers/$cmd"
     got="$(fresh_which "$cmd" || true)"
     if [ "$got" = "$want" ]; then ok "$cmd -> devbox launcher"; else
@@ -1052,12 +1024,6 @@ doctor_agents() {
     if jq -e '.oauthAccount | type == "object"' "$HOME/.claude.json" >/dev/null 2>&1; then ok 'claude signed in (/login)'; else
       bad 'claude not signed in'
       hint 'claude, then /login and /exit'
-    fi
-  fi
-  if have codex; then
-    if codex login status </dev/null >/dev/null 2>&1; then ok 'codex signed in'; else
-      bad 'codex not signed in'
-      hint 'codex login'
     fi
   fi
   # One OMP preset for this Mac and the devbox: devbox's home/.omp/agent/config.yml.
@@ -1599,19 +1565,6 @@ shell_env() {
 
 login_shell() { dscl . -read "/Users/$USER" UserShell | awk '{print $2}'; }
 
-# The real Codex binary, never the devbox launcher: the Homebrew cask, else a
-# standalone install.
-real_codex() {
-  local bin
-  for bin in "$HOMEBREW_PREFIX/bin/codex" "$HOME/.local/bin/codex"; do
-    [ -x "$bin" ] && {
-      printf '%s' "$bin"
-      return 0
-    }
-  done
-  return 1
-}
-
 real_omp() {
   local bin
   for bin in "$HOME/.bun/bin/omp" "$HOME/.local/bin/omp"; do
@@ -1709,7 +1662,6 @@ dot_setup_command() {
   xcode_license_accept
   step 'Packages (Brewfile)'
   brew bundle --file "$DOTFILES/Brewfile" || warn 'some Brewfile entries failed; fix them and re-run `dot brew`'
-  chatgpt_unquarantine
   step 'Login shell'
   setup_shell
   step Dotfiles
@@ -1745,7 +1697,6 @@ dot_agent_command() {
   case "$harness" in
   claude) bin="$HOME/.local/bin/claude" ;;
   omp) bin="$(real_omp)" || true ;;
-  codex) bin="$(real_codex)" || true ;;
   esac
   [ -n "$bin" ] && [ -x "$bin" ] || die "$harness is not installed: dot setup"
   cd "$DOTFILES"
@@ -1825,7 +1776,6 @@ dot_update_command() {
   attempt brew upgrade --formula
   attempt brew upgrade --cask
   attempt brew bundle --file "$DOTFILES/Brewfile"
-  chatgpt_unquarantine
   step mise
   # --global: from inside a project its pins shadow the global ones (this repo's
   # node = "26" hides the global 24), so a plain upgrade would skip them.
@@ -2250,8 +2200,8 @@ dot_agent_parse_requirements() {
 
   [[ -n ${args['harness']:-} ]] || args['harness']="claude"
 
-  if [[ -n ${args['harness']:-} ]] && [[ ! ${args['harness']:-} =~ ^(claude|omp|codex)$ ]]; then
-    printf "%s\n" "harness must be one of: claude, omp, codex" >&2
+  if [[ -n ${args['harness']:-} ]] && [[ ! ${args['harness']:-} =~ ^(claude|omp)$ ]]; then
+    printf "%s\n" "harness must be one of: claude, omp" >&2
     exit 1
   fi
 
@@ -3503,7 +3453,6 @@ dot_agent_completion() {
       local -a completion_values=(
         "claude"
         "omp"
-        "codex"
       )
       completion_candidates "$completion_current" "${completion_values[@]}"
       ;;

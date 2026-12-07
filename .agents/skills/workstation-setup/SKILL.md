@@ -117,13 +117,13 @@ cd ~/projects/rozsival/devbox                       # `dot setup` cloned it over
 echo 'DEVBOX_HOST=pantheon' >.push.env              # workstation alias for `devbox deploy` and `doctor laptop`
 ```
 
-`agent install` installs the `claude`/`omp`/`codex` launchers, `gh` shim, credential helper, `devbox-identities`,
+`agent install` installs the `claude`/`omp` launchers, `gh` shim, credential helper, `devbox-identities`,
 agent gitconfigs. The PATH line it prints is already in `~/.config/bash/env.sh` - nothing to add; open a
 new shell. Its other printed steps (identities.conf, tokens, App credentials) were covered by phase 2.
 `.push.env` is gitignored, so a new Mac never has it; without it `devbox deploy` needs the host as an
 argument and `devbox doctor laptop` silently skips its `Host pantheon` check. `pantheon` is the Tailnet
 hostname of the author's home server that hosts Devbox, set up with the Pantheon baseline (rozsival/pantheon).
-Verify: doctor's `claude -> devbox launcher`, `omp -> devbox launcher`, `codex -> devbox launcher`; `command -v devbox` prints
+Verify: doctor's `claude -> devbox launcher`, `omp -> devbox launcher`; `command -v devbox` prints
 `~/.local/bin/devbox`.
 
 ## Phase 4 - git and ssh identity
@@ -176,8 +176,8 @@ Verify: doctor's identity lines; `git -C ~/projects/rozsival/dotfiles config use
 
 - The harness that runs this session is already signed in: `dot agent` needs that first (README quick
   start). The others: Claude Code - the person runs `claude` and `/login`; OMP - `omp login anthropic`
-  (Claude Pro/Max); Codex - `codex login` (ChatGPT). Verify: doctor's `omp signed in to Anthropic`,
-  `claude signed in (/login)` and `codex signed in`.
+  (Claude Pro/Max). Verify: doctor's `omp signed in to Anthropic` and
+  `claude signed in (/login)`.
 - Moshi for Mac has no cask: the person downloads it from https://getmoshi.app. Pairing: Moshi iPhone app →
   Settings → Integrations (Hooks in older versions) → token, then the person runs `moshi-hook pair --token <token>`. Verify:
   `moshi-hook status` shows `status: paired`; `moshi-hook doctor`. If pairing's first-run prompt turned

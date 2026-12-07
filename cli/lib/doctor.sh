@@ -148,12 +148,6 @@ doctor_system() {
       bad 'App Store apps missing'
       hint 'App Store app -> Store -> Sign In, then in your own terminal: dot brew --mas'
     fi
-    if chatgpt_quarantined; then
-      warn 'ChatGPT Computer Use helper quarantined: Gatekeeper asks on every ChatGPT launch'
-      hint 'dot brew in a terminal granted App Management (Privacy & Security)'
-    elif [ -d "$CHATGPT_CUA_HELPER" ]; then
-      ok 'ChatGPT Computer Use helper not quarantined'
-    fi
   else
     bad 'Homebrew missing'
     hint "re-run install.sh: bin/dot itself needs Homebrew's bash"
@@ -368,7 +362,7 @@ doctor_devbox() {
     hint "echo 'DEVBOX_HOST=pantheon' >$(tilde "$DEVBOX_DIR")/.push.env"
   }
   local cmd want got
-  for cmd in omp claude codex; do
+  for cmd in omp claude; do
     want="$HOME/.local/libexec/devbox-agent/launchers/$cmd"
     got="$(fresh_which "$cmd" || true)"
     if [ "$got" = "$want" ]; then ok "$cmd -> devbox launcher"; else
@@ -407,12 +401,6 @@ doctor_agents() {
     if jq -e '.oauthAccount | type == "object"' "$HOME/.claude.json" >/dev/null 2>&1; then ok 'claude signed in (/login)'; else
       bad 'claude not signed in'
       hint 'claude, then /login and /exit'
-    fi
-  fi
-  if have codex; then
-    if codex login status </dev/null >/dev/null 2>&1; then ok 'codex signed in'; else
-      bad 'codex not signed in'
-      hint 'codex login'
     fi
   fi
   # One OMP preset for this Mac and the devbox: devbox's home/.omp/agent/config.yml.
