@@ -128,7 +128,7 @@ cask "macs-fan-control"
 cask "tailscale-app" # GUI app; the `tailscale` cask name is an alias for this
 cask "openvpn-connect"
 cask "winbox"
-cask "balenaetcher"
+cask "etcher"
 cask "raspberry-pi-imager"
 cask "trezor-suite"
 
