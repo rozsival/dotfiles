@@ -27,6 +27,7 @@
     "dockerfile": true,
     "emmet": true,
     "git-firefly": true,
+    "github-actions": true,
     "graphql": true,
     "helm": true,
     "html": true,
