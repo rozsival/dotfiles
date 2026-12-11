@@ -104,7 +104,7 @@ secret's value.
 | 5   | GitHub             | `gh auth login`, SSH and signing checks, repos switched to SSH remotes                                                                          |
 | 6   | Tailscale & Devbox | Tailnet login, `devbox doctor laptop`                                                                                                           |
 | 7   | Agents & phone     | Login for the harness `dot agent` didn't start, Moshi pairing                                                                                   |
-| 8   | Apps               | `dot brew`, App Store apps via `dot brew --mas`, JetBrains IDEs, first-run approvals                                                            |
+| 8   | Apps               | `dot brew`, App Store apps via `dot brew --mas`, first-run approvals                                                                            |
 | 9   | Cloud & registries | `gcloud`, `az`, `glab` logins, only for what you use                                                                                            |
 | 10  | Finish             | `dot doctor` prints `✓ all checks passed`                                                                                                       |
 

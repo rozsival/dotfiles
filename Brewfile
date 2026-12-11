@@ -85,6 +85,7 @@ cask "gcloud-cli" # replaces ~/google-cloud-sdk (formerly the google-cloud-sdk c
 cask "freelens"
 cask "docker-desktop"
 cask "insomnia"
+cask "tableplus"
 
 # Build toolchain (C/C++, Java, mobile)
 brew "llvm"
@@ -110,7 +111,7 @@ brew "atomicparsley"
 brew "librsvg"
 
 # Apps: work
-cask "jetbrains-toolbox"
+cask "zed"
 cask "obsidian"
 cask "google-chrome"
 cask "google-drive"

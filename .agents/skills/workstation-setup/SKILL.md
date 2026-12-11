@@ -1,6 +1,6 @@
 ---
 name: workstation-setup
-description: Guides a person through the parts of setting up this Mac that a script cannot do - updating macOS, 1Password with its SSH agent and AutoFill, restoring secret files from 1Password (`dot vault pull`), Devbox's laptop agent tooling, rendering git/ssh identity config (`dot identities`), GitHub login, Tailscale and the Devbox connection (`devbox doctor laptop`), agent logins, Moshi pairing, App Store apps, JetBrains IDEs, cloud CLI logins, first app launches - driven by `bin/dot doctor` as the acceptance test, in English or Czech. Use when setting up a new or reinstalled Mac, when `dot doctor` fails, or when asked what is still missing on this machine.
+description: Guides a person through the parts of setting up this Mac that a script cannot do - updating macOS, 1Password with its SSH agent and AutoFill, restoring secret files from 1Password (`dot vault pull`), Devbox's laptop agent tooling, rendering git/ssh identity config (`dot identities`), GitHub login, Tailscale and the Devbox connection (`devbox doctor laptop`), agent logins, Moshi pairing, App Store apps, cloud CLI logins, first app launches - driven by `bin/dot doctor` as the acceptance test, in English or Czech. Use when setting up a new or reinstalled Mac, when `dot doctor` fails, or when asked what is still missing on this machine.
 ---
 
 # Workstation setup
@@ -67,8 +67,8 @@ matching Czech path):
 | App Store app: Store → Sign In                       | App Store: Obchod → Přihlásit se                                              |
 
 A System Settings label not in this table: describe where it is (pane, section, position) and ask the
-person to read it out, then use their wording. Third-party apps (1Password, Docker Desktop, JetBrains
-Toolbox…) show their own labels, often English on a Czech Mac: quote those as they appear.
+person to read it out, then use their wording. Third-party apps (1Password, Docker Desktop,
+TablePlus…) show their own labels, often English on a Czech Mac: quote those as they appear.
 
 ## Phase 0 - macOS up to date
 
@@ -211,8 +211,10 @@ Verify: doctor's identity lines; `git -C ~/projects/rozsival/dotfiles config use
   the Xcode license once Xcode is in (sudo): while that is pending every `brew` command fails, and doctor's
   "Xcode license" check offers `dot doctor --fix`.
 - No cask, manual download: Moshi (above), Amphetamine Enhancer (from within Amphetamine).
-- JetBrains Toolbox: sign in, enable Settings → Tools → Shell scripts → `~/bin`, install the IDEs in
-  use (CLion, DataGrip, PyCharm, Rider, RustRover, WebStorm), sign in to each for Settings Sync.
+- Zed: nothing to set up by hand. The cask links the `zed` CLI, `dot link` links
+  `~/.config/zed/settings.json`, and Zed installs the extensions listed there under
+  `auto_install_extensions` itself. The person signs in if they use their Zed account.
+- TablePlus: the person enters the license key and recreates or imports the database connections.
 - Spokenly: the person signs in within the app, so its settings sync restores modes, word replacements
   and model settings, then grants Microphone and Accessibility when asked. Doctor cannot see the login;
   the person confirms modes and word replacements are back.
