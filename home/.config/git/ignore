@@ -23,3 +23,5 @@ tmp
 
 # Agent harness per-machine state
 **/.claude/settings.local.json
+
+**/.claude/.cc-writes/
