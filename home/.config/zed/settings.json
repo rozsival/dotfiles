@@ -23,6 +23,7 @@
   // ~/Library/Application Support/Zed/extensions/installed.
   "auto_install_extensions": {
     "biome": true,
+    "codeowners": true,
     "csv": true,
     "dockerfile": true,
     "emmet": true,
@@ -38,6 +39,7 @@
     "npm-package-json-checker": true,
     "php": true,
     "prisma": true,
+    "ruby": true,
     "scss": true,
     "sql": true,
     "terraform": true,
@@ -50,6 +52,6 @@
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "One Dark",
-  },
+    "dark": "One Dark"
+  }
 }
